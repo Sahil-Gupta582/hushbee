@@ -9,7 +9,7 @@ footer{margin-top:48px;font-size:13.5px;color:#5d5d68;border-top:1px solid #E9E9
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:#4F46E5;text-decoration:none;font-size:18px}.brand img{width:32px;height:32px;border-radius:9px}</style></head><body>
 <nav class="top"><a class="brand" href="index.html"><img src="icon.png" alt="">Hushbee</a></nav>
 <h1>Privacy Policy</h1>
-<p class="meta"><b>Last updated:</b> 24 December 2026 · <b>App:</b> Hushbee (Android) · <b>By:</b> Domyo Team · <a href="mailto:domyoteam@gmail.com">domyoteam@gmail.com</a></p>
+<p class="meta"><b>Last updated:</b> 31 December 2026 · <b>App:</b> Hushbee (Android) · <b>By:</b> Domyo Team · <a href="mailto:domyoteam@gmail.com">domyoteam@gmail.com</a></p>
 
 <p class="note">Hushbee lets adults (18+) chat one-on-one with random strangers, anonymously. There are <b>no accounts</b>, and your
 chats travel <b>directly from your phone to the other person’s phone</b>. We do not run chat servers and we never store your
@@ -23,17 +23,18 @@ messages, photos or videos, except the few messages attached to a report you cho
 <tr><td>Your messages, photos and videos</td><td>Only the person you are chatting with</td><td>To chat</td></tr>
 <tr><td>Gender, interests, matching preferences, an anonymous ID</td><td>Other Hushbee users who are searching at the same time; public relay servers</td><td>To match you</td></tr>
 <tr><td>IP address and network details</td><td>The person you chat with; public relay and STUN servers</td><td>To connect two phones directly</td></tr>
+<tr><td>“Keep in touch” messages (only with people you both chose to keep in touch with)</td><td>Locked copies wait on public relay servers for up to 7 days until the other person’s app picks them up; only that person’s app can unlock them</td><td>To deliver messages when the other person’s app is closed</td></tr>
 <tr><td>Reports you send (with up to 20 of the reported person’s last messages)</td><td>Us, stored in Google Firebase</td><td>Safety and moderation</td></tr>
 <tr><td>Advertising ID, device and usage data</td><td>Google AdMob (free users only)</td><td>Ads</td></tr>
 <tr><td>Purchase status</td><td>Google Play</td><td>Premium</td></tr>
-<tr><td>Settings, interests, blocked list, photo count</td><td>Only your phone</td><td>App features</td></tr>
+<tr><td>Settings, interests, blocked list, photo count, your “Keep in touch” contacts and conversations, and the key that locks and unlocks them</td><td>Only your phone</td><td>App features</td></tr>
 </table>
 
 <h2>2. What we do <u>not</u> collect</h2>
-<p>No name, phone number, email address, contacts, precise location, camera or microphone recordings, or account login. We do not sell personal data. We cannot read your chats, and they disappear when the chat ends, unless the other person saves them (for example with a screenshot).</p>
+<p>No name, phone number, email address, contacts, precise location, camera or microphone recordings, or account login. We do not sell personal data. We cannot read your chats. A random chat disappears when it ends, unless the other person saves it (for example with a screenshot). If you both choose “Keep in touch”, that conversation is saved on your two phones only (see section 4.5).</p>
 
 <h2>3. Data stored only on your phone</h2>
-<p>Your chosen gender, interests, settings (such as photo blur and the Hive hours reminder), a random anonymous ID created for this install, the people you blocked, how many free photos you sent today, your Premium status and whether you finished onboarding. Uninstalling Hushbee or clearing its storage in Android settings deletes all of it.</p>
+<p>Your chosen gender, interests, settings (such as photo blur and the Hive hours reminder), a random anonymous ID created for this install, the people you blocked, your “Keep in touch” contacts (the nickname, an anonymous ID and a public key for each) and your conversations with them, a key pair made on your phone for those conversations (the private part never leaves your phone), how many free photos you sent today, your Premium status and whether you finished onboarding. Uninstalling Hushbee or clearing its storage in Android settings deletes all of it.</p>
 
 <h2>4. How matching and chatting work</h2>
 <h3>4.1 Other users</h3>
@@ -48,6 +49,17 @@ messages, photos or videos, except the few messages attached to a report you cho
 <p>Photos are re-encoded on your phone before sending, which removes hidden data such as GPS location. Videos (Premium) are sent as they are and may include details your camera saved, such as location, so check your camera settings before sending videos to strangers. Photos and videos from strangers are blurred until you tap them (you can turn this off in Settings).</p>
 <h3>4.4 Practice chat</h3>
 <p>“Buzz” is a practice bot that runs entirely on your phone with pre-written replies. Nothing you send to Buzz leaves your device.</p>
+<h3>4.5 Keep in touch</h3>
+<p>During a chat, you can tap <b>Keep in touch</b>. Nothing happens unless the other person taps it too. When you both do, your apps swap public keys over the private chat connection and each of you appears in the other’s <b>Recent</b> tab, under the same random nickname. You can then send each other text messages later, even when one of you has the app closed.</p>
+<ul>
+<li><b>How messages travel:</b> each message is locked (encrypted with AES-256-GCM, using a key that only the recipient’s app can work out) and signed on your phone. The locked message is then left on a few <b>public Nostr relay servers</b> that we do not run, with an instruction to delete it after <b>7 days</b>. The recipient’s app collects it whenever it is open. If no relay can be reached, the message waits on your phone and is sent later.</li>
+<li><b>What relay operators can see:</b> the recipient’s public key, a single-use sender key that is not linked to you, the time, the size, a marker saying whether it is a message or a delivery receipt, and the IP address of the phone that connects. They cannot read the message. Relays are run independently, so we cannot guarantee that every relay deletes messages on time or delivers every message.</li>
+<li><b>Background check (Android):</b> while you have at least one Keep in touch contact, Android checks the relays roughly every 15 minutes for new messages addressed to your public key and, if you allowed notifications, shows “You have a new message”. This check sends only your public key; it does not unlock or store messages. We do not run a push server.</li>
+<li><b>Read receipts:</b> when your app collects a message, it sends a small locked receipt back, so the sender sees it was received.</li>
+<li><b>Photos and videos</b> are not sent through Keep in touch.</li>
+<li><b>Removing, blocking and reporting:</b> you can remove or block a contact at any time. Their app is told (with a locked message) and messages stop. Reporting sends us the same information as any report (section 5), including up to 20 of their last messages in that conversation.</li>
+<li>Free users can keep in touch with up to 3 people at a time; Premium has no limit.</li>
+</ul>
 
 <h2>5. Reports, blocks and bans</h2>
 <p>When you report someone, we receive: the reason you chose, any details you typed, your anonymous ID and theirs, the app version, the time, and the reported person’s last messages (up to 20; photos and videos appear only as “[image]” or “[video]”, never the file). This is stored in <b>Google Firebase (Cloud Firestore)</b>. We use it only to review abuse, ban users who break our rules, and, where the law requires it (for example child sexual abuse material), report to the authorities.</p>
@@ -60,14 +72,14 @@ messages, photos or videos, except the few messages attached to a report you cho
 <p>Google Play handles all payments. We never see your card, UPI or bank details. Google tells the app only which Premium product you own.</p>
 
 <h2>8. Notifications and sharing</h2>
-<p>The optional Hive hours reminder is scheduled on your phone; no data is sent to us. “Invite friends” opens Android’s share sheet; we don’t see whom you share with.</p>
+<p>The optional Hive hours reminder is scheduled on your phone; no data is sent to us. Keep in touch notifications come from the background check described in section 4.5; no data is sent to us. “Invite friends” opens Android’s share sheet; we don’t see whom you share with.</p>
 
 <h2>9. Why we use your data (legal basis)</h2>
 <p>We use data to provide the service you ask for (matching and chatting), with your consent (which you give when you accept this policy and the Terms at first launch, and can withdraw by uninstalling the app), and for legitimate safety uses such as reviewing reports and complying with the law.</p>
 
 <h2>10. How long we keep data</h2>
 <ul>
-<li>Chats: not stored by us at all.</li>
+<li>Chats: not stored by us at all. Keep in touch messages are stored on your phone and the other person’s phone until either of you removes the contact or uninstalls the app; locked copies on public relays are set to expire after 7 days.</li>
 <li>Reports: deleted within 12 months, or sooner on request (unless needed for a legal case).</li>
 <li>Ban records: until the ban ends.</li>
 <li>Data on your phone: until you uninstall the app or clear its storage.</li>
@@ -77,7 +89,7 @@ messages, photos or videos, except the few messages attached to a report you cho
 <p>We share data only as described above: with other users as part of matching and chatting, with Google (Firebase, AdMob, Play) as our service providers, and with law-enforcement agencies when required by law. Google may process data on servers outside India, with safeguards described in its own policies.</p>
 
 <h2>12. Security</h2>
-<p>Chats are encrypted in transit between the two phones (WebRTC DTLS). Reports are stored in Firebase with access rules that let the app add reports but not read them. No system is perfectly secure, so please don’t share anything sensitive with strangers.</p>
+<p>Chats are encrypted in transit between the two phones (WebRTC DTLS). Keep in touch messages are encrypted on your phone before they leave it, and only the recipient’s app can unlock them. Reports are stored in Firebase with access rules that let the app add reports but not read them. No system is perfectly secure, so please don’t share anything sensitive with strangers.</p>
 
 <h2>13. Children</h2>
 <p>Hushbee is only for people <b>18 and older</b>. We do not knowingly allow anyone under 18 or process children’s data. If you believe a minor is using Hushbee, report them in the app or email us; we will ban them. See our <a href="child-safety.html">Child Safety Standards</a>.</p>
